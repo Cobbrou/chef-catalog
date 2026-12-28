@@ -1,6 +1,6 @@
 # Chef catalog
 
-Everything [Chef](https://github.com/suiramdev/chef) lists in its Marketplace: agents, skills, packs, plug-ins and connectors, with the source of Chef's own plug-ins. Chef reads it from GitHub Pages every few hours, so a change here reaches people without a Chef release:
+Everything [Chef](https://github.com/suiramdev/chef) lists in its Marketplace: agents, skills, packs, plug-ins and connectors, with the source of Chef's own plug-ins and some [examples](#example-plug-ins). Chef reads it from GitHub Pages every few hours, so a change here reaches people without a Chef release:
 
 | Published file | What it holds |
 | --- | --- |
@@ -47,7 +47,21 @@ A plug-in whose `package.json` has a `chef` section goes in `chefPlugins`, never
 }
 ```
 
-`parts` lists what the package has: `app` for Chef's interface, `daemon` for its local service, `pi` for a Pi extension. Copy `sdk` from its `package.json`. Before listing one, publish it and run `chef-plugin check --chef latest` on it.
+`parts` lists what the package has: `app` for Chef's interface, `daemon` for its local service, `pi` for a Pi extension. Copy `sdk` from its `package.json`. `"example": true` tags it as an example, for a plug-in that people learn from. Before listing one, publish it and run `chef-plugin check --chef latest` on it.
+
+## Example plug-ins
+
+`examples/` holds small Chef plug-ins to try and to copy from:
+
+| Example | What it does | What it shows |
+| --- | --- | --- |
+| [Mission board](examples/chef-mission-board) | A page with your missions in columns | A page, live data and actions |
+| [House rules](examples/chef-house-rules) | Refuses commits and pull requests that break your team's rules | Changing what Chef does, and settings |
+| [Decision log](examples/chef-decision-log) | Agents record what you decide, and look it up later | Tools and a skill for agents, and saved data |
+
+They need a version of Chef with plug-in SDK 0.1.3 or later, and aren't on npm or in the Marketplace yet. `npm run check:examples` builds and checks them.
+
+The SDK isn't on npm either, so they use the copy in `vendor/chef-plugin-sdk.tgz`, which comes from Chef's `plugin-sdk` folder. To update it, replace the file and run `npm install`.
 
 ## Change a plug-in
 

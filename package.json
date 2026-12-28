@@ -11,9 +11,11 @@
     "sync": "node scripts/sync.mjs --dry-run",
     "test": "node --test test/*.test.mjs",
     "typecheck": "npm run typecheck --workspaces",
-    "vendor": "node scripts/vendor.mjs"
+    "vendor": "node scripts/vendor.mjs",
+    "check:examples": "npm run check --workspace chef-mission-board --workspace chef-house-rules --workspace chef-decision-log"
   },
   "workspaces": [
-    "extensions/*"
+    "extensions/*",
+    "examples/*"
   ]
 }

@@ -34,10 +34,10 @@ test("a Chef plug-in stays out of the list older versions of Chef read", () => {
     sdk: "^0.1.1",
   };
 
-  manifest.chefPlugins = [entry];
+  manifest.chefPlugins = [{ ...entry, example: true }];
   assert.deepEqual(marketplaceProblems(manifest), []);
 
-  manifest.chefPlugins = [{ ...entry, parts: ["window"], sdk: undefined }];
+  manifest.chefPlugins = [{ ...entry, parts: ["window"], sdk: undefined, example: "yes" }];
   manifest.plugins.push(entry);
 
   const problems = marketplaceProblems(manifest).join("\n");
@@ -45,6 +45,7 @@ test("a Chef plug-in stays out of the list older versions of Chef read", () => {
   assert.match(problems, /chefPlugins\/chef-jar: it is also in plugins/);
   assert.match(problems, /chefPlugins\/chef-jar: sdk is missing/);
   assert.match(problems, /chefPlugins\/chef-jar: parts must list/);
+  assert.match(problems, /chefPlugins\/chef-jar: example must be true or false/);
 });
 
 test("the bundle holds every file and keeps scripts executable", () => {
