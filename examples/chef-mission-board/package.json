@@ -1,0 +1,41 @@
+{
+  "name": "chef-mission-board",
+  "version": "0.1.0",
+  "description": "Example Chef plug-in: a page with your missions in columns, by what they need from you.",
+  "keywords": [
+    "chef",
+    "chef-plugin",
+    "chef-plugin-example"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/suiramdev/chef-catalog.git",
+    "directory": "examples/chef-mission-board"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "chef-plugin build",
+    "dev": "chef-plugin dev",
+    "check": "npm run build && chef-plugin check",
+    "prepack": "chef-plugin build",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@chef/plugin-sdk": "file:../../vendor/chef-plugin-sdk.tgz",
+    "@types/react": "^19.1.10",
+    "typescript": "^5.9.0"
+  },
+  "chef": {
+    "id": "mission-board",
+    "name": "Mission board",
+    "sdk": "^0.1.3",
+    "app": "dist/app.js"
+  }
+}
