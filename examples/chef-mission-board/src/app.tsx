@@ -1,4 +1,4 @@
-import { definePlugin } from "@chef/plugin-sdk/app";
+import { definePlugin } from "@usechef/plugin-sdk/app";
 
 import { boardPage } from "./Board.tsx";
 import { styles } from "./styles.ts";

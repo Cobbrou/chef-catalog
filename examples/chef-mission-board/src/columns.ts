@@ -1,4 +1,4 @@
-import type { Mission } from "@chef/plugin-sdk/app";
+import type { Mission } from "@usechef/plugin-sdk/app";
 
 export const columns = [
   { id: "waiting", title: "Needs you", empty: "No mission waits for you." },

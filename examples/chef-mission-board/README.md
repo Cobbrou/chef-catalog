@@ -13,7 +13,7 @@ It overrides nothing and only uses calls that stay the same within a major versi
 
 ## Try it
 
-It needs a version of Chef with plug-in SDK 0.1.3 or later. In this repository:
+It needs a version of Chef with plug-in SDK 0.1.7 or later. In this repository:
 
 ```bash
 npm ci

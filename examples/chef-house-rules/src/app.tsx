@@ -1,14 +1,14 @@
-import { type ChefApp, definePlugin } from "@chef/plugin-sdk/app";
-import { Button } from "@chef/ui/components/button";
+import { type ChefApp, definePlugin } from "@usechef/plugin-sdk/app";
+import { Button } from "@usechef/ui/components/button";
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from "@chef/ui/components/field";
-import { Input } from "@chef/ui/components/input";
-import { Switch } from "@chef/ui/components/switch";
+} from "@usechef/ui/components/field";
+import { Input } from "@usechef/ui/components/input";
+import { Switch } from "@usechef/ui/components/switch";
 import { type FormEvent, useEffect, useState } from "react";
 
 import { branchesIn, type Rules, type RulesApi } from "./rules.ts";
