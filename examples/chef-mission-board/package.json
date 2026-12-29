@@ -28,14 +28,14 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
-    "@chef/plugin-sdk": "file:../../vendor/chef-plugin-sdk.tgz",
+    "@usechef/plugin-sdk": "file:../../vendor/chef-plugin-sdk.tgz",
     "@types/react": "^19.1.10",
     "typescript": "^5.9.0"
   },
   "chef": {
     "id": "mission-board",
     "name": "Mission board",
-    "sdk": "^0.1.3",
+    "sdk": "^0.1.7",
     "app": "dist/app.js"
   }
 }

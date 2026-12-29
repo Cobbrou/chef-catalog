@@ -16,7 +16,7 @@ It shows how to:
 
 ## Try it
 
-It needs a version of Chef with plug-in SDK 0.1.3 or later. In this repository:
+It needs a version of Chef with plug-in SDK 0.1.7 or later. In this repository:
 
 ```bash
 npm ci

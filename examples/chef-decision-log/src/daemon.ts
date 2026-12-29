@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { realpath } from "node:fs/promises";
 import path from "node:path";
 
-import { definePlugin } from "@chef/plugin-sdk/daemon";
+import { definePlugin } from "@usechef/plugin-sdk/daemon";
 
 import { appliesTo, type Decision, type DecisionsApi, decisionFrom } from "./decisions.ts";
 

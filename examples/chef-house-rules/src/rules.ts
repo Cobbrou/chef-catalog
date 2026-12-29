@@ -1,4 +1,4 @@
-import type { PluginApi } from "@chef/plugin-sdk/daemon";
+import type { PluginApi } from "@usechef/plugin-sdk/daemon";
 
 export interface Rules {
   readonly protectedBranches: ReadonlyArray<string>;
