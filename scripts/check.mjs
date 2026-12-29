@@ -10,5 +10,5 @@ for (const problem of problems) console.error(problem);
 if (problems.length > 0) process.exit(1);
 
 console.log(
-  `${source.connectors.length} connectors, ${marketplace.agents.length} agents, ${marketplace.skills.length} skills, ${marketplace.packs.length} packs and ${marketplace.plugins.length} plug-ins are valid.`,
+  `${source.connectors.length} connectors, ${marketplace.agents.length} agents, ${marketplace.skills.length} skills, ${marketplace.packs.length} packs and ${marketplace.plugins.length + (marketplace.chefPlugins?.length ?? 0)} plug-ins are valid.`,
 );

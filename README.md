@@ -59,9 +59,7 @@ A plug-in whose `package.json` has a `chef` section goes in `chefPlugins`, never
 | [House rules](examples/chef-house-rules) | Refuses commits and pull requests that break your team's rules | Changing what Chef does, and settings |
 | [Decision log](examples/chef-decision-log) | Agents record what you decide, and look it up later | Tools and a skill for agents, and saved data |
 
-They need a version of Chef with plug-in SDK 0.1.7 or later, and aren't on npm or in the Marketplace yet. `npm run check:examples` builds and checks them.
-
-The SDK isn't on npm either, so they use the copy in `vendor/chef-plugin-sdk.tgz`, which comes from Chef's `plugin-sdk` folder. To update it, replace the file and run `npm install`.
+They need Chef 0.4.0 or later. People install them from the Marketplace, which gets them from npm: to update one, raise its `version` and run `npm publish` in its folder. `npm run check:examples` builds and checks them.
 
 ## Change a plug-in
 

@@ -30,7 +30,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
-    "@usechef/plugin-sdk": "file:../../vendor/chef-plugin-sdk.tgz",
+    "@usechef/plugin-sdk": "^0.1.7",
     "@earendil-works/pi-coding-agent": "1.10.0",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.10",
