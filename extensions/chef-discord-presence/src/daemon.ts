@@ -15,8 +15,7 @@ export default definePlugin<PresenceApi>((chef) => {
   });
   const presence = createPresence({
     applicationId,
-    // Without an application, Discord refuses every connection.
-    paths: applicationId ? discordPaths() : [],
+    paths: discordPaths(),
     missions: () => chef.missions(),
     projects: async () => ((await showsProject()) ? chef.projects() : []),
     onConnection: () => void settings().then((now) => chef.emit("changed", now), () => undefined),

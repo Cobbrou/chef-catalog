@@ -32,9 +32,9 @@ npm run build --workspace chef-discord-presence
 
 In Chef, open **Marketplace › Plug-ins › Add plug-in** and enter the full path to this folder.
 
-`applicationId` in [`src/daemon.ts`](src/daemon.ts) is the public ID of Chef's application on the [Discord Developer Portal](https://discord.com/developers/applications). Discord shows that application's name and icon. While it is empty, the plug-in connects to nothing.
+`applicationId` in [`src/daemon.ts`](src/daemon.ts) is the public ID of Chef's application on the [Discord Developer Portal](https://discord.com/developers/applications). Discord shows that application's name and icon.
 
-To publish: check that `applicationId` is set, raise `version`, run `npx chef-plugin check --chef latest`, then `npm publish` in this folder.
+To publish: raise `version`, run `npx chef-plugin check --chef latest`, then `npm publish` in this folder.
 
 ## License
 
