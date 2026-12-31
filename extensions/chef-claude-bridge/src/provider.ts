@@ -28,6 +28,7 @@ import { z } from "zod";
 
 import { claudeExecutable, searchPath } from "./claude";
 import { continued, replyToken, stored, type Continued, type History } from "./history";
+import { planLimit, type PlanLimit } from "./limits";
 import { piToolServer, serverName, type ToolHandler, type ToolResult } from "./mcp";
 import {
   anthropicRequest,
@@ -128,11 +129,16 @@ class Turn {
     };
   }
 
+  async respond(limit: PlanLimit | undefined): Promise<void> {
+    this.responded = true;
+    await this.options?.onResponse?.(
+      { status: limit?.refused ? 429 : 200, headers: { ...limit?.headers } },
+      this.model,
+    );
+  }
+
   async observe(event: StreamEvent): Promise<void> {
-    if (!this.responded) {
-      this.responded = true;
-      await this.options?.onResponse?.({ status: 200, headers: {} }, this.model);
-    }
+    if (!this.responded) await this.respond(undefined);
 
     await this.options?.onProviderStreamEvent?.(event, this.model);
   }
@@ -471,6 +477,13 @@ class Run {
         this.event(message.event);
 
         return;
+      case "rate_limit_event": {
+        const limit = planLimit(message.rate_limit_info);
+
+        if (limit) await this.turn?.respond(limit);
+
+        return;
+      }
       case "assistant":
         if (message.error === undefined && message.parent_tool_use_id === null)
           this.fallback(message.message);
