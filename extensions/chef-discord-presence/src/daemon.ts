@@ -5,7 +5,7 @@ import { createPresence } from "./presence.ts";
 import type { PresenceApi } from "./settings.ts";
 
 /** Chef's application on https://discord.com/developers/applications. It is public. */
-const applicationId = "";
+const applicationId = "1588211009032822918";
 
 export default definePlugin<PresenceApi>((chef) => {
   const showsProject = async () => (await chef.storage.get<boolean>("showProject")) === true;
