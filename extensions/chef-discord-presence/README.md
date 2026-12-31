@@ -12,7 +12,7 @@ It needs Chef 0.4.0 or later and the Discord app on the same computer. In Discor
 
 ## What others see
 
-Only the number of missions and the time. **Show project name**, in the plug-in's settings, adds the project when all the working missions belong to it. It is off by default: anyone who can see your profile will read the name. The names of missions and agents, prompts, branches and paths are never shown.
+Only the number of missions, the time, and a **Chef on GitHub** button that opens [Chef's repository](https://github.com/suiramdev/chef). **Show project name**, in the plug-in's settings, adds the project when all the working missions belong to it. It is off by default: anyone who can see your profile will read the name. The names of missions and agents, prompts, branches and paths are never shown.
 
 The plug-in talks to the Discord app through its local socket. It never asks for a Discord token, password or sign-in.
 

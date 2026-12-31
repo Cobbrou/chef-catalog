@@ -17,6 +17,7 @@ const mission = (id, status, projectId = "menu") => ({
   name: "Secret mission",
   archived: false,
 });
+const buttons = [{ label: "Chef on GitHub", url: "https://github.com/suiramdev/chef" }];
 const projects = [
   { id: "menu", name: "Menu" },
   { id: "bar", name: "Bar" },
@@ -33,14 +34,19 @@ test("discord presence: the activity follows the missions", () => {
   assert.equal(activity(), null);
   assert.equal(activity(mission("1", "idle")), null);
   assert.equal(activity({ ...mission("1", "waiting"), archived: true }), null);
-  assert.deepEqual(activity(mission("1", "waiting")), { details: "Waiting for the chef" });
+  assert.deepEqual(activity(mission("1", "waiting")), {
+    details: "Waiting for the chef",
+    buttons,
+  });
   assert.deepEqual(activity(mission("1", "working"), mission("3", "waiting")), {
     details: "Cooking 1 mission",
     timestamps: { start: 200 },
+    buttons,
   });
   assert.deepEqual(activity(mission("1", "working"), mission("2", "working")), {
     details: "Cooking 2 missions",
     timestamps: { start: 100 },
+    buttons,
   });
 });
 

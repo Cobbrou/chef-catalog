@@ -4,7 +4,11 @@ export interface Activity {
   readonly details: string;
   readonly state?: string;
   readonly timestamps?: { readonly start: number };
+  readonly buttons: ReadonlyArray<{ readonly label: string; readonly url: string }>;
 }
+
+/** Leads to Chef itself, never to the user's own work. */
+const buttons = [{ label: "Chef on GitHub", url: "https://github.com/suiramdev/chef" }];
 
 export type Starts = ReadonlyMap<string, number>;
 
@@ -31,7 +35,7 @@ export function activityOf(
   const working = active.filter(({ status }) => status === "working");
 
   if (active.length === 0) return null;
-  if (working.length === 0) return { details: "Waiting for the chef" };
+  if (working.length === 0) return { details: "Waiting for the chef", buttons };
 
   const project = sharedProject(working, projects);
 
@@ -40,5 +44,6 @@ export function activityOf(
     // Discord refuses a longer text.
     ...(project && { state: `Project: ${project.name}`.slice(0, 128) }),
     timestamps: { start: Math.min(...working.flatMap(({ id }) => starts.get(id) ?? [])) },
+    buttons,
   };
 }
