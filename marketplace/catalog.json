@@ -210,5 +210,52 @@
       "license": "MIT",
       "source": "npm:pi-web-access"
     }
+  ],
+  "chefPlugins": [
+    {
+      "slug": "chef-mission-board",
+      "name": "Mission board",
+      "summary": "See your missions in columns",
+      "description": "Adds a page with your missions in columns: the ones that need you, the ones at work, the ones to review and the ones you have read. Open, start or archive missions from it.",
+      "author": "Chef",
+      "license": "MIT",
+      "source": "npm:chef-mission-board",
+      "parts": [
+        "app"
+      ],
+      "sdk": "^0.1.7",
+      "example": true
+    },
+    {
+      "slug": "chef-house-rules",
+      "name": "House rules",
+      "summary": "Refuse commits that break your team's rules",
+      "description": "Refuses commits on main, commit messages without a type and pull requests without a description. All three rules are on once you install it, and you can change them on its page. It can't stop an agent that runs git in its own terminal.",
+      "author": "Chef",
+      "license": "MIT",
+      "source": "npm:chef-house-rules",
+      "parts": [
+        "app",
+        "daemon"
+      ],
+      "sdk": "^0.1.7",
+      "example": true
+    },
+    {
+      "slug": "chef-decision-log",
+      "name": "Decision log",
+      "summary": "Let agents remember what you decide",
+      "description": "Agents record what you decide and look it up in later missions, so you don't have to say it twice. A page lists the decisions, and lets you add, search and delete them. The log stays on the server that runs the mission.",
+      "author": "Chef",
+      "license": "MIT",
+      "source": "npm:chef-decision-log",
+      "parts": [
+        "app",
+        "daemon",
+        "pi"
+      ],
+      "sdk": "^0.1.7",
+      "example": true
+    }
   ]
 }

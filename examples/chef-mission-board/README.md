@@ -13,7 +13,7 @@ It overrides nothing and only uses calls that stay the same within a major versi
 
 ## Try it
 
-It needs a version of Chef with plug-in SDK 0.1.3 or later. In this repository:
+It needs Chef 0.4.0 or later. Install it from **Marketplace › Plug-ins**, or run it from this repository to change it:
 
 ```bash
 npm ci
@@ -24,7 +24,7 @@ In Chef, open **Marketplace › Plug-ins › Add plug-in** and enter the full pa
 
 ## Make it yours
 
-Create a plug-in with `chef-plugin new`, then copy `src` into it. [Chef's plug-in guide](https://github.com/suiramdev/chef/blob/dev/docs/plugins.md) explains every call used here.
+Create a plug-in with `npx @usechef/plugin-sdk new`, then copy `src` into it. [Chef's plug-in guide](https://github.com/suiramdev/chef/blob/dev/docs/plugins.md) explains every call used here.
 
 ## License
 

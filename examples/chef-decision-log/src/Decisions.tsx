@@ -1,13 +1,13 @@
-import type { ChefApp } from "@chef/plugin-sdk/app";
-import { Button } from "@chef/ui/components/button";
-import { Input } from "@chef/ui/components/input";
+import type { ChefApp } from "@usechef/plugin-sdk/app";
+import { Button } from "@usechef/ui/components/button";
+import { Input } from "@usechef/ui/components/input";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@chef/ui/components/select";
+} from "@usechef/ui/components/select";
 import { type FormEvent, useEffect, useState } from "react";
 
 import { type Decision, type DecisionsApi, matches, type NewDecision } from "./decisions.ts";

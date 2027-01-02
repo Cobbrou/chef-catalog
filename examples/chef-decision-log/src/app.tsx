@@ -1,4 +1,4 @@
-import { definePlugin } from "@chef/plugin-sdk/app";
+import { definePlugin } from "@usechef/plugin-sdk/app";
 
 import type { DecisionsApi } from "./decisions.ts";
 import { decisionsPage } from "./Decisions.tsx";
